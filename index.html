@@ -133,13 +133,13 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 @media(max-width:600px){.brand b{font-size:1.35rem}.brand-crown{font-size:2rem}.nav-login{display:none!important}.bar{min-height:65px}.hero{padding-top:110px}.hero-copy h1{font-size:clamp(2.35rem,11vw,3.8rem)}.hero-devices{height:245px}.laptop-screen{height:170px}.laptop{width:90%}.phone{width:85px;height:175px}.mock-content{margin:20px 0 0 20px}.mock-content strong{font-size:30px}.catalog-grid{grid-template-columns:1fr 1fr;gap:.55rem}.product-card{padding:.4rem}.product-card h3{font-size:.82rem}.product-actions .btn{font-size:.6rem;padding:0 .45rem}.category-chip{font-size:.7rem;padding:.45rem .7rem}.trust-panel{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.catalog-grid{grid-template-columns:1fr}.nav-actions .btn{padding:0 .7rem}.hero-copy .cta .btn{padding:0 1rem}}
 
-</style>
+\n.category-chip{font:inherit;cursor:pointer}.category-chip:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}.product-actions button{cursor:pointer;font-family:inherit}.product-dialog{width:min(560px,calc(100% - 2rem));border:1px solid var(--gold3);border-radius:22px;padding:2rem;background:linear-gradient(145deg,#17130b,#080808);color:var(--text);box-shadow:0 25px 90px #000}.product-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(5px)}.product-dialog h2{font-size:clamp(1.7rem,5vw,2.5rem);overflow-wrap:anywhere}.product-dialog p{color:#c9c5bd}.dialog-close{position:absolute;right:1rem;top:.7rem;border:0;background:none;color:var(--gold2);font-size:2rem;cursor:pointer}.dialog-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}.dialog-actions .btn{cursor:pointer;font-family:inherit}\n</style>
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><span class="brand-crown">♛</span><span><b>QAOO</b><small>MARKET PLACE</small></span></a>
 <nav aria-label="Main"><a class="active" href="#market">Websites</a><a href="#market">Categories</a><a href="#market">Top Picks</a></nav>
-<div class="nav-actions"><a class="btn ghost nav-login" href="#market">Login / Register</a><a class="btn nav-cart" href="#market">▣ Cart <span>0</span></a></div></div></header>
+<div class="nav-actions"><a class="btn nav-cart" href="#market">Explore Websites ↘</a></div></div></header>
 
 <main id="top">
 
@@ -150,7 +150,7 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 <section class="market-section" id="market" style="padding-top:112px;min-height:100vh"><div class="wrap">
 <div class="market-heading"><span class="k rv">QAOO MARKET PLACE</span><h2 class="rv"><span class="gold">70</span> Premium Websites</h2><p class="rv">Discover your next website. Preview the designs below.</p></div>
 <div class="catalog-tools rv"><label class="sr-only" for="catalogSearch">Search templates</label><input id="catalogSearch" type="search" placeholder="⌕  Search for websites..." autocomplete="off"><span id="catalogCount" aria-live="polite"></span></div>
-<div class="category-row rv"><a class="category-chip selected" href="#market">▦ &nbsp; All (70)</a><a class="category-chip" href="#market">▣ &nbsp; Business</a><a class="category-chip" href="#market">🛒 &nbsp; Ecommerce</a><a class="category-chip" href="#market">▧ &nbsp; Portfolio</a><a class="category-chip" href="#market">✦ &nbsp; Education</a><a class="category-chip" href="#market">♨ &nbsp; Restaurant</a><a class="category-chip" href="#market">⌂ &nbsp; Real Estate</a><a class="category-chip" href="#market">More⌄</a></div>
+<div class="category-row rv" id="categoryFilters"><button class="category-chip selected" type="button" data-filter="All">▦ &nbsp; All</button><button class="category-chip" type="button" data-filter="Business">▣ &nbsp; Business</button><button class="category-chip" type="button" data-filter="Portfolio">▧ &nbsp; Portfolio</button><button class="category-chip" type="button" data-filter="Admin & Dashboard">▤ &nbsp; Admin</button><button class="category-chip" type="button" data-filter="Lifestyle & Hospitality">♨ &nbsp; Lifestyle</button><button class="category-chip" type="button" data-filter="Property & Design">⌂ &nbsp; Property</button><button class="category-chip" type="button" data-filter="Education & Health">✦ &nbsp; Education & Health</button><button class="category-chip" type="button" data-filter="Landing Pages">◈ &nbsp; Landing Pages</button></div>
 <div class="market-layout"><div><div class="pillars catalog-grid" id="catalogGrid" aria-live="polite"></div><div class="catalog-more"><button class="btn ghost" id="catalogMore" type="button">Load more websites ↓</button></div></div>
 <aside class="trust-panel"><div>ϟ <b>Instant Access</b><small>Explore in one click</small></div><div>⬟ <b>Carefully Curated</b><small>Discover great designs</small></div><div>◉ <b>Responsive Layouts</b><small>Desktop and mobile</small></div><div>✧ <b>Premium Experience</b><small>Only at QAOO</small></div><div class="trust-sign">Build. Buy. Launch. Grow.</div></aside></div>
 <p class="catalog-note">Explore the live website previews. Availability for purchase will be confirmed after reviewing each template’s redistribution rights.</p>
@@ -159,6 +159,7 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 
 
 </main>
+<dialog class="product-dialog" id="productDialog" aria-labelledby="dialogTitle"><button class="dialog-close" type="button" id="dialogClose" aria-label="Close">×</button><span class="k">QAOO MARKET PLACE</span><h2 id="dialogTitle"></h2><p id="dialogCategory"></p><p id="dialogDescription">Explore the original live preview before making a decision. Product availability and redistribution rights must be confirmed before purchase.</p><div class="dialog-actions"><a class="btn" id="dialogPreview" href="#" target="_blank" rel="noopener noreferrer">Open Live Preview ↗</a><button class="btn ghost" type="button" id="dialogDone">Close</button></div></dialog>
 <footer><div class="wrap"><span class="gold" style="font-family:var(--serif);font-weight:700">QAOO</span><span>Build. Buy. Launch. Grow.</span></div></footer>
 
 
@@ -238,6 +239,11 @@ const products=[
 ];
 const grid=document.getElementById('catalogGrid');
 const search=document.getElementById('catalogSearch');
+const filters=document.getElementById('categoryFilters');
+const dialog=document.getElementById('productDialog');
+const dialogTitle=document.getElementById('dialogTitle');
+const dialogCategory=document.getElementById('dialogCategory');
+const dialogPreview=document.getElementById('dialogPreview');
 const more=document.getElementById('catalogMore');
 const count=document.getElementById('catalogCount');
 if(!grid||!search||!more||!count)return;
@@ -267,19 +273,39 @@ function render(reset){
    '<span class="tag">✦ '+esc(category(p.slug))+'</span>'+
    '<h3>'+esc(title)+'</h3>'+
    '<p>Responsive website preview</p>'+
-   '<div class="product-actions"><a class="btn" href="'+p.url+'" target="_blank" rel="noopener noreferrer">Live Preview ▷</a><a class="btn ghost" href="'+p.url+'" target="_blank" rel="noopener noreferrer">Details ↗</a></div>';
+   '<div class="product-actions"><a class="btn" href="'+p.url+'" target="_blank" rel="noopener noreferrer">Live Preview ▷</a><button class="btn ghost" type="button" data-details="'+p.number+'">Details ↗</button></div>';
   grid.appendChild(card);
  });
  shown+=batch.length;
  count.textContent=filtered.length+' templates found · showing '+shown;
  more.hidden=shown>=filtered.length;
 }
+let activeCategory='All';
 function filter(){
  const q=search.value.trim().toLowerCase();
- filtered=products.filter(p=>(p.slug+' '+category(p.slug)).toLowerCase().includes(q));
+ filtered=products.filter(p=>{
+  const cat=category(p.slug);
+  const categoryMatch=activeCategory==='All'||cat===activeCategory;
+  return categoryMatch&&(p.slug+' '+cat).toLowerCase().includes(q);
+ });
  render(true);
 }
 search.addEventListener('input',filter);
+filters.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-filter]');if(!btn)return;
+ activeCategory=btn.dataset.filter;
+ filters.querySelectorAll('.category-chip').forEach(x=>x.classList.toggle('selected',x===btn));
+ filter();
+});
+grid.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-details]');if(!btn)return;
+ const p=products.find(x=>x.number===Number(btn.dataset.details));if(!p)return;
+ const title=p.slug.replace(/[-_]+/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase());
+ dialogTitle.textContent=title;dialogCategory.textContent='Category: '+category(p.slug);dialogPreview.href=p.url;
+ dialog.showModal();
+});
+document.getElementById('dialogClose').addEventListener('click',()=>dialog.close());
+document.getElementById('dialogDone').addEventListener('click',()=>dialog.close());
 more.addEventListener('click',()=>render(false));
 render(true);
 })();
