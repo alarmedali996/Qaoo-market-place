@@ -117,7 +117,7 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 .category-row{display:flex;gap:.6rem;overflow:auto;padding:.55rem 0 1.1rem;scrollbar-width:thin}
 .category-chip{white-space:nowrap;border:1px solid rgba(220,171,66,.55);border-radius:999px;padding:.55rem .95rem;font-size:.8rem;color:#eee;background:#080808}.category-chip.selected,.category-chip:hover{background:linear-gradient(130deg,#ffe49c,#d99b27);color:#090909;font-weight:800}
 .market-layout{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:1.2rem;align-items:start}
-.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-top:0}
+.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:0}
 .product-card{padding:.55rem;border-radius:14px;background:linear-gradient(145deg,#171717,#090909);border-color:rgba(216,160,46,.52);box-shadow:0 8px 25px rgba(0,0,0,.35)}
 .product-card .product-shot{aspect-ratio:16/9;border-radius:9px;margin-bottom:.65rem;background:#151515}
 .product-card h3{font:700 1rem/1.25 var(--serif);color:#fff;margin:.2rem 0 .35rem}
@@ -129,7 +129,7 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 .trust-panel b{font:700 .78rem var(--sans);color:#fff;align-self:center}.trust-panel small{grid-column:2;color:#aaa;font-size:.66rem}
 .trust-sign{border:1px solid #d5a43e;border-radius:9px;padding:.65rem .3rem;text-align:center;color:#f4cd71;font:700 .82rem var(--serif);background:linear-gradient(100deg,#1b1406,#080808)}
 .catalog-note{color:#aaa}
-@media(max-width:850px){.hero-layout{grid-template-columns:1fr}.hero-copy h1{white-space:normal}.hero-devices{height:300px;max-width:560px;width:100%;margin:auto}.hero{min-height:unset;padding-bottom:85px}.hero-world{width:85%;height:50%;top:36%;right:0}.market-layout{grid-template-columns:1fr}.trust-panel{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}.trust-panel>div:not(.trust-sign){margin:0}.trust-sign{grid-column:1/-1}}
+@media(max-width:850px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-layout{grid-template-columns:1fr}.hero-copy h1{white-space:normal}.hero-devices{height:300px;max-width:560px;width:100%;margin:auto}.hero{min-height:unset;padding-bottom:85px}.hero-world{width:85%;height:50%;top:36%;right:0}.market-layout{grid-template-columns:1fr}.trust-panel{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}.trust-panel>div:not(.trust-sign){margin:0}.trust-sign{grid-column:1/-1}}
 @media(max-width:600px){.brand b{font-size:1.35rem}.brand-crown{font-size:2rem}.nav-login{display:none!important}.bar{min-height:65px}.hero{padding-top:110px}.hero-copy h1{font-size:clamp(2.35rem,11vw,3.8rem)}.hero-devices{height:245px}.laptop-screen{height:170px}.laptop{width:90%}.phone{width:85px;height:175px}.mock-content{margin:20px 0 0 20px}.mock-content strong{font-size:30px}.catalog-grid{grid-template-columns:1fr 1fr;gap:.55rem}.product-card{padding:.4rem}.product-card h3{font-size:.82rem}.product-actions .btn{font-size:.6rem;padding:0 .45rem}.category-chip{font-size:.7rem;padding:.45rem .7rem}.trust-panel{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.catalog-grid{grid-template-columns:1fr}.nav-actions .btn{padding:0 .7rem}.hero-copy .cta .btn{padding:0 1rem}}
 
@@ -138,58 +138,26 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><span class="brand-crown">♛</span><span><b>QAOO</b><small>MARKET PLACE</small></span></a>
-<nav aria-label="Main"><a class="active" href="#top">Home</a><a href="#market">Categories</a><a href="#market">Top Picks</a><a href="#pillars">About</a><a href="#how">Support</a></nav>
-<div class="nav-actions"><a class="btn ghost nav-login" href="#join">Login / Register</a><a class="btn nav-cart" href="#market">▣ Cart <span>0</span></a></div></div></header>
+<nav aria-label="Main"><a class="active" href="#market">Websites</a><a href="#market">Categories</a><a href="#market">Top Picks</a></nav>
+<div class="nav-actions"><a class="btn ghost nav-login" href="#market">Login / Register</a><a class="btn nav-cart" href="#market">▣ Cart <span>0</span></a></div></div></header>
 
 <main id="top">
-<section class="hero"><div class="hero-world"></div><div class="orb o1"></div><div class="orb o2"></div>
-<div class="wrap hero-layout">
-<div class="hero-copy">
-<span class="eyebrow">♛ &nbsp; #1 DIGITAL PRODUCTS MARKETPLACE</span>
-<h1><span class="gold">QAOO</span> MARKET PLACE</h1>
-<h2 class="hero-sub gold">Premium Websites. Ready to Launch.</h2>
-<p class="lead">Discover 70+ stunning website templates for businesses, startups, and personal projects — with one click!</p>
-<div class="cta"><a class="btn" href="#market">🚀 &nbsp; Browse Now &nbsp; →</a><a class="btn ghost" href="#how">▷ &nbsp; Watch Demo</a></div>
-</div>
-<div class="hero-devices" aria-label="Responsive website preview on laptop and phone">
-<div class="device-globe"></div><div class="laptop"><div class="laptop-screen"><div class="mock-nav">♛ QAOO <span>HOME&nbsp;&nbsp; SERVICES&nbsp;&nbsp; CONTACT</span></div><div class="mock-content"><small>BUILD YOUR</small><strong>DREAM</strong><em>WITH QAOO</em><a href="#market">GET STARTED →</a></div></div><div class="laptop-base"></div></div>
-<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><b>♛ QAOO</b><strong>Build Your<br/>Dream</strong><small>With QAOO</small><span>GET STARTED →</span></div></div>
-</div></div>
-<div class="ticker" aria-hidden="true"><div><span>Premium Websites</span>✦<span>Business Templates</span>✦<span>Creative Portfolios</span>✦<span>Ready to Launch</span>✦<span>Responsive Design</span>✦<span>Premium Websites</span>✦<span>Business Templates</span>✦</div></div>
-</section>
-
-<section class="s" id="pillars"><div class="wrap">
-<span class="k rv">The platform</span><h2 class="rv">Four moves. <span class="gold">One marketplace.</span></h2>
-<div class="pillars">
-<article class="card rv"><span class="num gold">01</span><h3>Build</h3><p>Create and list digital products with tools made for creators.</p></article>
-<article class="card rv"><span class="num gold">02</span><h3>Buy</h3><p>Find ready-made products and businesses from sellers worldwide.</p></article>
-<article class="card rv"><span class="num gold">03</span><h3>Launch</h3><p>Go from idea to live online business with a clear path.</p></article>
-<article class="card rv"><span class="num gold">04</span><h3>Grow</h3><p>Reach more customers and keep improving what you sell.</p></article>
-</div></div></section>
 
 
-<section class="market-section" id="market"><div class="wrap">
-<div class="market-heading"><span class="k rv">THE QAOO COLLECTION</span><h2 class="rv"><span class="gold">70</span> Premium Websites</h2><p class="rv">Modern · Responsive · Ready to explore</p></div>
+
+
+
+<section class="market-section" id="market" style="padding-top:112px;min-height:100vh"><div class="wrap">
+<div class="market-heading"><span class="k rv">QAOO MARKET PLACE</span><h2 class="rv"><span class="gold">70</span> Premium Websites</h2><p class="rv">Discover your next website. Preview the designs below.</p></div>
 <div class="catalog-tools rv"><label class="sr-only" for="catalogSearch">Search templates</label><input id="catalogSearch" type="search" placeholder="⌕  Search for websites..." autocomplete="off"><span id="catalogCount" aria-live="polite"></span></div>
 <div class="category-row rv"><a class="category-chip selected" href="#market">▦ &nbsp; All (70)</a><a class="category-chip" href="#market">▣ &nbsp; Business</a><a class="category-chip" href="#market">🛒 &nbsp; Ecommerce</a><a class="category-chip" href="#market">▧ &nbsp; Portfolio</a><a class="category-chip" href="#market">✦ &nbsp; Education</a><a class="category-chip" href="#market">♨ &nbsp; Restaurant</a><a class="category-chip" href="#market">⌂ &nbsp; Real Estate</a><a class="category-chip" href="#market">More⌄</a></div>
 <div class="market-layout"><div><div class="pillars catalog-grid" id="catalogGrid" aria-live="polite"></div><div class="catalog-more"><button class="btn ghost" id="catalogMore" type="button">Load more websites ↓</button></div></div>
 <aside class="trust-panel"><div>ϟ <b>Instant Access</b><small>Explore in one click</small></div><div>⬟ <b>Carefully Curated</b><small>Discover great designs</small></div><div>◉ <b>Responsive Layouts</b><small>Desktop and mobile</small></div><div>✧ <b>Premium Experience</b><small>Only at QAOO</small></div><div class="trust-sign">Build. Buy. Launch. Grow.</div></aside></div>
-<p class="catalog-note">Preview links open the existing live demonstrations. Resale and redistribution rights must be checked for each template before it is offered for sale.</p>
+<p class="catalog-note">Explore the live website previews. Availability for purchase will be confirmed after reviewing each template’s redistribution rights.</p>
 </div></section>
-<section class="s" id="how"><div class="wrap">
-<span class="k rv">How it works</span><h2 class="rv">From idea to <span class="gold">income.</span></h2>
-<div class="steps rv">
-<div class="step"><div><h3>Create your account</h3><p>Join as a buyer, a seller or both.</p></div></div>
-<div class="step"><div><h3>List or discover</h3><p>Publish your product or browse the catalog.</p></div></div>
-<div class="step"><div><h3>Launch and grow</h3><p>Sell, learn what works and scale up.</p></div></div>
-</div></div></section>
 
-<section class="s" id="join"><div class="wrap"><div class="final rv">
-<h2>Be there at <span class="gold">the start.</span></h2>
-<p>Join the early access list for QAOO Marketplace.</p>
-<div class="cta"><a class="btn" href="#top">Get early access</a></div>
-<p style="font-size:.82rem;margin:1.2rem 0 0">Demo design. The button is a placeholder until a sign-up form is connected.</p>
-</div></div></section>
+
+
 </main>
 <footer><div class="wrap"><span class="gold" style="font-family:var(--serif);font-weight:700">QAOO</span><span>Build. Buy. Launch. Grow.</span></div></footer>
 
@@ -293,7 +261,8 @@ function render(reset){
   const card=document.createElement('article');
   card.className='card product-card rv in';
   const title=p.slug.replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-  const shot='https://image.thum.io/get/width/640/crop/400/'+p.url;
+  const localShots={"3-col-portfolio":"assets/3-col-portfolio.png"};
+  const shot=localShots[p.slug] || ('https://image.thum.io/get/width/640/crop/400/'+p.url);
   card.innerHTML='<img class="product-shot" loading="lazy" decoding="async" src="'+shot+'" alt="Preview screenshot of '+esc(title)+'" onerror="this.style.display=\'none\'">'+
    '<span class="tag">✦ '+esc(category(p.slug))+'</span>'+
    '<h3>'+esc(title)+'</h3>'+
