@@ -83,23 +83,79 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 .catalog-note{font-size:.82rem;margin-top:1.5rem;text-align:center}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:520px){.product-actions .btn{flex:1;justify-content:center}}
+
+/* QAOO premium marketplace visual refresh */
+header{background:rgba(4,4,5,.9);border-bottom:1px solid rgba(226,170,52,.28)}
+.bar{min-height:78px}.brand{display:flex;align-items:center;gap:.55rem;color:var(--gold2);font-family:var(--serif)}
+.brand-crown{font-size:2.5rem;line-height:1;text-shadow:0 0 20px #d99b27}
+.brand b{display:block;font-size:1.9rem;line-height:1;letter-spacing:.08em}.brand small{display:block;font:700 .72rem var(--sans);letter-spacing:.28em;margin-top:.2rem}
+nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2);border-bottom:2px solid var(--gold);padding:.6rem 0}
+.nav-actions{display:flex;gap:.65rem;align-items:center}.nav-actions .btn{min-height:42px;padding:0 1rem;font-size:.8rem}.nav-cart{background:linear-gradient(130deg,#ffe39a,#d89b25)}.nav-cart span{background:#090909;color:#f8d47e;border-radius:50%;padding:.12rem .42rem;margin-left:.35rem}
+.hero{min-height:690px;padding:130px 0 82px;background:radial-gradient(ellipse at 77% 40%,rgba(190,125,24,.22),transparent 40%),linear-gradient(90deg,#050505 0%,#090806 54%,#050505 100%)}
+.hero::before{opacity:.45;background-size:auto,42px 42px,42px 42px}
+.hero-layout{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:1rem;position:relative}
+.hero-copy{position:relative;z-index:3}.hero-copy h1{font-size:clamp(2.5rem,5.2vw,5.3rem);max-width:none;white-space:nowrap;letter-spacing:-.045em;text-shadow:0 5px 30px #000}
+.hero-sub{font:700 clamp(1.4rem,2.5vw,2.4rem) var(--serif);margin:.4rem 0 1.1rem;line-height:1.2}
+.hero-copy .lead{max-width:38rem;color:#e1ded8}.hero-copy .cta{margin-top:1.6rem}
+.hero-world{position:absolute;right:1%;top:4%;width:48%;height:85%;border-radius:50%;opacity:.7;background:radial-gradient(circle at 45% 42%,rgba(250,191,73,.28),rgba(91,54,9,.13) 38%,transparent 66%),repeating-radial-gradient(ellipse at center,transparent 0 34px,rgba(224,164,49,.17) 35px 36px);filter:drop-shadow(0 0 40px rgba(231,165,38,.35))}
+.hero-world:before{content:"";position:absolute;inset:8%;border:1px solid rgba(239,185,76,.5);border-radius:50%;box-shadow:inset 0 0 60px rgba(242,176,46,.2),0 0 55px rgba(221,155,32,.16)}
+.hero-world:after{content:"";position:absolute;width:120%;height:26%;left:-10%;top:38%;border:3px solid rgba(255,197,73,.85);border-left-color:transparent;border-right-color:transparent;border-radius:50%;transform:rotate(-18deg);filter:drop-shadow(0 0 12px #efb438)}
+.hero-devices{height:390px;position:relative;display:flex;align-items:center;justify-content:center;z-index:2}
+.laptop{width:88%;position:absolute;right:1%;bottom:5%;filter:drop-shadow(0 22px 28px #000)}
+.laptop-screen{height:260px;border:9px solid #17191d;border-bottom-width:14px;border-radius:16px 16px 8px 8px;background:linear-gradient(130deg,rgba(4,7,17,.18),rgba(4,7,17,.8)),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=85') center/cover;box-shadow:0 0 0 1px #8c6a2e,0 0 35px rgba(232,172,58,.25);overflow:hidden}
+.laptop-base{height:13px;background:linear-gradient(#777,#171717 55%,#555);clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);border-radius:0 0 12px 12px}
+.mock-nav{padding:13px 18px;color:#ffe4a2;font-weight:800;font-family:var(--serif);background:rgba(0,0,0,.5)}.mock-nav span{float:right;font:600 9px var(--sans);color:white;margin-top:6px}
+.mock-content{margin:34px 0 0 30px;display:flex;flex-direction:column;align-items:flex-start;text-shadow:0 2px 8px #000}.mock-content small{font-size:12px;letter-spacing:.2em}.mock-content strong{font:700 44px var(--serif);color:#f4c45d}.mock-content em{font:700 16px var(--serif)}.mock-content a{margin-top:14px;background:#e9b94f;color:#080808;border-radius:30px;padding:7px 15px;font-size:9px;font-weight:800}
+.phone{position:absolute;left:0;bottom:8%;width:112px;height:225px;padding:7px;border-radius:22px;background:linear-gradient(135deg,#999,#171717 35%,#555);z-index:4;transform:rotate(-5deg);box-shadow:0 15px 30px #000,0 0 20px rgba(239,183,61,.25)}
+.phone-screen{height:100%;border-radius:16px;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.7)),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=500&q=80') center/cover;padding:24px 8px 8px;display:flex;flex-direction:column;gap:8px;color:white}
+.phone-screen b{font:700 12px var(--serif);color:#ffe3a0}.phone-screen strong{font:700 22px/1.1 var(--serif);margin-top:22px}.phone-screen small{font-size:9px}.phone-screen span{font-size:7px;background:#e8b74c;color:#080808;padding:5px;border-radius:20px;text-align:center}
+.phone-notch{position:absolute;z-index:2;top:8px;left:40px;width:32px;height:7px;border-radius:8px;background:#080808}
+.market-section{padding:3.8rem 0 6rem;background:linear-gradient(180deg,#090909,#050505)}
+.market-heading{text-align:center}.market-heading h2{font-size:clamp(2rem,4.6vw,3.5rem);margin:.15rem 0}.market-heading p{color:#ddd;margin:0}
+.market-heading .k{margin-bottom:.25rem}
+.catalog-tools{margin:1.4rem 0 .8rem}.catalog-tools input{border-radius:999px;min-height:48px;border-color:#9b7226;background:#090909;padding-inline:1.4rem}
+.category-row{display:flex;gap:.6rem;overflow:auto;padding:.55rem 0 1.1rem;scrollbar-width:thin}
+.category-chip{white-space:nowrap;border:1px solid rgba(220,171,66,.55);border-radius:999px;padding:.55rem .95rem;font-size:.8rem;color:#eee;background:#080808}.category-chip.selected,.category-chip:hover{background:linear-gradient(130deg,#ffe49c,#d99b27);color:#090909;font-weight:800}
+.market-layout{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:1.2rem;align-items:start}
+.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-top:0}
+.product-card{padding:.55rem;border-radius:14px;background:linear-gradient(145deg,#171717,#090909);border-color:rgba(216,160,46,.52);box-shadow:0 8px 25px rgba(0,0,0,.35)}
+.product-card .product-shot{aspect-ratio:16/9;border-radius:9px;margin-bottom:.65rem;background:#151515}
+.product-card h3{font:700 1rem/1.25 var(--serif);color:#fff;margin:.2rem 0 .35rem}
+.product-card p{font-size:.72rem;margin:.35rem 0;color:#aaa}
+.product-card .tag{font-size:.65rem;padding:.14rem .5rem;margin-bottom:.35rem}
+.product-actions{margin-top:.65rem;gap:.4rem}.product-actions .btn{min-height:34px;padding:0 .7rem;font-size:.68rem}
+.trust-panel{border:1px solid #a77a24;border-radius:15px;background:linear-gradient(160deg,#17130b,#070707);padding:1rem;position:sticky;top:95px}
+.trust-panel>div:not(.trust-sign){display:grid;grid-template-columns:28px 1fr;gap:.1rem .5rem;margin-bottom:1.05rem;color:#f1c65e;font-size:1.3rem}
+.trust-panel b{font:700 .78rem var(--sans);color:#fff;align-self:center}.trust-panel small{grid-column:2;color:#aaa;font-size:.66rem}
+.trust-sign{border:1px solid #d5a43e;border-radius:9px;padding:.65rem .3rem;text-align:center;color:#f4cd71;font:700 .82rem var(--serif);background:linear-gradient(100deg,#1b1406,#080808)}
+.catalog-note{color:#aaa}
+@media(max-width:850px){.hero-layout{grid-template-columns:1fr}.hero-copy h1{white-space:normal}.hero-devices{height:300px;max-width:560px;width:100%;margin:auto}.hero{min-height:unset;padding-bottom:85px}.hero-world{width:85%;height:50%;top:36%;right:0}.market-layout{grid-template-columns:1fr}.trust-panel{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}.trust-panel>div:not(.trust-sign){margin:0}.trust-sign{grid-column:1/-1}}
+@media(max-width:600px){.brand b{font-size:1.35rem}.brand-crown{font-size:2rem}.nav-login{display:none!important}.bar{min-height:65px}.hero{padding-top:110px}.hero-copy h1{font-size:clamp(2.35rem,11vw,3.8rem)}.hero-devices{height:245px}.laptop-screen{height:170px}.laptop{width:90%}.phone{width:85px;height:175px}.mock-content{margin:20px 0 0 20px}.mock-content strong{font-size:30px}.catalog-grid{grid-template-columns:1fr 1fr;gap:.55rem}.product-card{padding:.4rem}.product-card h3{font-size:.82rem}.product-actions .btn{font-size:.6rem;padding:0 .45rem}.category-chip{font-size:.7rem;padding:.45rem .7rem}.trust-panel{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.catalog-grid{grid-template-columns:1fr}.nav-actions .btn{padding:0 .7rem}.hero-copy .cta .btn{padding:0 1rem}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="logo gold" href="#top">QAOO</a>
-<nav aria-label="Main"><a href="#pillars">Platform</a><a href="#market">Marketplace</a><a href="#how">How it works</a></nav>
-<a class="btn" href="#join">Get early access</a></div></header>
+<a class="brand" href="#top"><span class="brand-crown">♛</span><span><b>QAOO</b><small>MARKET PLACE</small></span></a>
+<nav aria-label="Main"><a class="active" href="#top">Home</a><a href="#market">Categories</a><a href="#market">Top Picks</a><a href="#pillars">About</a><a href="#how">Support</a></nav>
+<div class="nav-actions"><a class="btn ghost nav-login" href="#join">Login / Register</a><a class="btn nav-cart" href="#market">▣ Cart <span>0</span></a></div></div></header>
 
 <main id="top">
-<section class="hero"><div class="orb o1"></div><div class="orb o2"></div>
-<div class="wrap">
-<span class="eyebrow"><i></i>Global marketplace for digital products and online businesses</span>
-<h1><span class="gold">Build.</span> Buy. <span class="gold">Launch.</span> Grow.</h1>
-<p class="lead">One place to create digital products, discover what to buy, launch an online business and scale it.</p>
-<div class="cta"><a class="btn" href="#join">Get early access</a><a class="btn ghost" href="#pillars">Explore the platform</a></div>
+<section class="hero"><div class="hero-world"></div><div class="orb o1"></div><div class="orb o2"></div>
+<div class="wrap hero-layout">
+<div class="hero-copy">
+<span class="eyebrow">♛ &nbsp; #1 DIGITAL PRODUCTS MARKETPLACE</span>
+<h1><span class="gold">QAOO</span> MARKET PLACE</h1>
+<h2 class="hero-sub gold">Premium Websites. Ready to Launch.</h2>
+<p class="lead">Discover 70+ stunning website templates for businesses, startups, and personal projects — with one click!</p>
+<div class="cta"><a class="btn" href="#market">🚀 &nbsp; Browse Now &nbsp; →</a><a class="btn ghost" href="#how">▷ &nbsp; Watch Demo</a></div>
 </div>
-<div class="ticker" aria-hidden="true"><div><span>Templates</span>✦<span>Courses</span>✦<span>Software</span>✦<span>Design assets</span>✦<span>Online businesses</span>✦<span>E-books</span>✦<span>Templates</span>✦<span>Courses</span>✦<span>Software</span>✦<span>Design assets</span>✦<span>Online businesses</span>✦<span>E-books</span>✦</div></div>
+<div class="hero-devices" aria-label="Responsive website preview on laptop and phone">
+<div class="device-globe"></div><div class="laptop"><div class="laptop-screen"><div class="mock-nav">♛ QAOO <span>HOME&nbsp;&nbsp; SERVICES&nbsp;&nbsp; CONTACT</span></div><div class="mock-content"><small>BUILD YOUR</small><strong>DREAM</strong><em>WITH QAOO</em><a href="#market">GET STARTED →</a></div></div><div class="laptop-base"></div></div>
+<div class="phone"><div class="phone-notch"></div><div class="phone-screen"><b>♛ QAOO</b><strong>Build Your<br/>Dream</strong><small>With QAOO</small><span>GET STARTED →</span></div></div>
+</div></div>
+<div class="ticker" aria-hidden="true"><div><span>Premium Websites</span>✦<span>Business Templates</span>✦<span>Creative Portfolios</span>✦<span>Ready to Launch</span>✦<span>Responsive Design</span>✦<span>Premium Websites</span>✦<span>Business Templates</span>✦</div></div>
 </section>
 
 <section class="s" id="pillars"><div class="wrap">
@@ -112,18 +168,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 </div></div></section>
 
 
-<section class="s" id="market"><div class="wrap">
-<span class="k rv">QAOO collection</span>
-<h2 class="rv">Explore the <span class="gold">catalog.</span></h2>
-<p class="rv">Browse website previews from the current collection. Product resale availability is subject to individual license review.</p>
-<div class="catalog-tools rv">
-  <label class="sr-only" for="catalogSearch">Search templates</label>
-  <input id="catalogSearch" type="search" placeholder="Search website templates..." autocomplete="off">
-  <span id="catalogCount" aria-live="polite"></span>
-</div>
-<div class="pillars" id="catalogGrid" aria-live="polite"></div>
-<div class="catalog-more"><button class="btn ghost" id="catalogMore" type="button">Load more templates</button></div>
-<p class="catalog-note">Preview links open the existing live demonstrations. QAOO has not yet verified resale or redistribution rights for every item.</p>
+<section class="market-section" id="market"><div class="wrap">
+<div class="market-heading"><span class="k rv">THE QAOO COLLECTION</span><h2 class="rv"><span class="gold">70</span> Premium Websites</h2><p class="rv">Modern · Responsive · Ready to explore</p></div>
+<div class="catalog-tools rv"><label class="sr-only" for="catalogSearch">Search templates</label><input id="catalogSearch" type="search" placeholder="⌕  Search for websites..." autocomplete="off"><span id="catalogCount" aria-live="polite"></span></div>
+<div class="category-row rv"><a class="category-chip selected" href="#market">▦ &nbsp; All (70)</a><a class="category-chip" href="#market">▣ &nbsp; Business</a><a class="category-chip" href="#market">🛒 &nbsp; Ecommerce</a><a class="category-chip" href="#market">▧ &nbsp; Portfolio</a><a class="category-chip" href="#market">✦ &nbsp; Education</a><a class="category-chip" href="#market">♨ &nbsp; Restaurant</a><a class="category-chip" href="#market">⌂ &nbsp; Real Estate</a><a class="category-chip" href="#market">More⌄</a></div>
+<div class="market-layout"><div><div class="pillars catalog-grid" id="catalogGrid" aria-live="polite"></div><div class="catalog-more"><button class="btn ghost" id="catalogMore" type="button">Load more websites ↓</button></div></div>
+<aside class="trust-panel"><div>ϟ <b>Instant Access</b><small>Explore in one click</small></div><div>⬟ <b>Carefully Curated</b><small>Discover great designs</small></div><div>◉ <b>Responsive Layouts</b><small>Desktop and mobile</small></div><div>✧ <b>Premium Experience</b><small>Only at QAOO</small></div><div class="trust-sign">Build. Buy. Launch. Grow.</div></aside></div>
+<p class="catalog-note">Preview links open the existing live demonstrations. Resale and redistribution rights must be checked for each template before it is offered for sale.</p>
 </div></section>
 <section class="s" id="how"><div class="wrap">
 <span class="k rv">How it works</span><h2 class="rv">From idea to <span class="gold">income.</span></h2>
@@ -244,10 +295,10 @@ function render(reset){
   const title=p.slug.replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
   const shot='https://image.thum.io/get/width/640/crop/400/'+p.url;
   card.innerHTML='<img class="product-shot" loading="lazy" decoding="async" src="'+shot+'" alt="Preview screenshot of '+esc(title)+'" onerror="this.style.display=\'none\'">'+
-   '<span class="tag">'+esc(category(p.slug))+'</span>'+
+   '<span class="tag">✦ '+esc(category(p.slug))+'</span>'+
    '<h3>'+esc(title)+'</h3>'+
-   '<p>Live website preview · License review pending</p>'+
-   '<div class="product-actions"><a class="btn" href="'+p.url+'" target="_blank" rel="noopener noreferrer">Live preview</a><a class="btn ghost" href="'+p.url+'" target="_blank" rel="noopener noreferrer">View site</a></div>';
+   '<p>Responsive website preview</p>'+
+   '<div class="product-actions"><a class="btn" href="'+p.url+'" target="_blank" rel="noopener noreferrer">Live Preview ▷</a><a class="btn ghost" href="'+p.url+'" target="_blank" rel="noopener noreferrer">Details ↗</a></div>';
   grid.appendChild(card);
  });
  shown+=batch.length;
