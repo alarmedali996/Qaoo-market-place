@@ -133,7 +133,7 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 @media(max-width:600px){.brand b{font-size:1.35rem}.brand-crown{font-size:2rem}.nav-login{display:none!important}.bar{min-height:65px}.hero{padding-top:110px}.hero-copy h1{font-size:clamp(2.35rem,11vw,3.8rem)}.hero-devices{height:245px}.laptop-screen{height:170px}.laptop{width:90%}.phone{width:85px;height:175px}.mock-content{margin:20px 0 0 20px}.mock-content strong{font-size:30px}.catalog-grid{grid-template-columns:1fr 1fr;gap:.55rem}.product-card{padding:.4rem}.product-card h3{font-size:.82rem}.product-actions .btn{font-size:.6rem;padding:0 .45rem}.category-chip{font-size:.7rem;padding:.45rem .7rem}.trust-panel{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.catalog-grid{grid-template-columns:1fr}.nav-actions .btn{padding:0 .7rem}.hero-copy .cta .btn{padding:0 1rem}}
 
-\n.category-chip{font:inherit;cursor:pointer}.category-chip:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}.product-actions button{cursor:pointer;font-family:inherit}.product-dialog{width:min(560px,calc(100% - 2rem));border:1px solid var(--gold3);border-radius:22px;padding:2rem;background:linear-gradient(145deg,#17130b,#080808);color:var(--text);box-shadow:0 25px 90px #000}.product-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(5px)}.product-dialog h2{font-size:clamp(1.7rem,5vw,2.5rem);overflow-wrap:anywhere}.product-dialog p{color:#c9c5bd}.dialog-close{position:absolute;right:1rem;top:.7rem;border:0;background:none;color:var(--gold2);font-size:2rem;cursor:pointer}.dialog-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}.dialog-actions .btn{cursor:pointer;font-family:inherit}\n</style>
+\n.category-chip{font:inherit;cursor:pointer}.category-chip:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}.product-actions button{cursor:pointer;font-family:inherit}.product-dialog{width:min(560px,calc(100% - 2rem));border:1px solid var(--gold3);border-radius:22px;padding:2rem;background:linear-gradient(145deg,#17130b,#080808);color:var(--text);box-shadow:0 25px 90px #000}.product-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(5px)}.product-dialog h2{font-size:clamp(1.7rem,5vw,2.5rem);overflow-wrap:anywhere}.dialog-image{display:block;width:100%;max-height:230px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:12px;margin:.8rem 0 1rem;background:#151515}.product-dialog p{color:#c9c5bd}.dialog-close{position:absolute;right:1rem;top:.7rem;border:0;background:none;color:var(--gold2);font-size:2rem;cursor:pointer}.dialog-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}.dialog-actions .btn{cursor:pointer;font-family:inherit}\n</style>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -159,7 +159,7 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 
 
 </main>
-<dialog class="product-dialog" id="productDialog" aria-labelledby="dialogTitle"><button class="dialog-close" type="button" id="dialogClose" aria-label="Close">×</button><span class="k">QAOO MARKET PLACE</span><h2 id="dialogTitle"></h2><p id="dialogCategory"></p><p id="dialogDescription">Explore the original live preview before making a decision. Product availability and redistribution rights must be confirmed before purchase.</p><div class="dialog-actions"><a class="btn" id="dialogPreview" href="#" target="_blank" rel="noopener noreferrer">Open Live Preview ↗</a><button class="btn ghost" type="button" id="dialogDone">Close</button></div></dialog>
+<dialog class="product-dialog" id="productDialog" aria-labelledby="dialogTitle"><button class="dialog-close" type="button" id="dialogClose" aria-label="Close">×</button><span class="k">QAOO MARKET PLACE</span><img id="dialogImage" class="dialog-image" alt="Website preview"><h2 id="dialogTitle"></h2><p id="dialogCategory"></p><p id="dialogDescription">Explore the original live preview before making a decision. Product availability and redistribution rights must be confirmed before purchase.</p><div class="dialog-actions"><a class="btn" id="dialogPreview" href="#" target="_blank" rel="noopener noreferrer">Open Live Preview ↗</a><button class="btn ghost" type="button" id="dialogDone">Close</button></div></dialog>
 <footer><div class="wrap"><span class="gold" style="font-family:var(--serif);font-weight:700">QAOO</span><span>Build. Buy. Launch. Grow.</span></div></footer>
 
 
@@ -242,6 +242,7 @@ const search=document.getElementById('catalogSearch');
 const filters=document.getElementById('categoryFilters');
 const dialog=document.getElementById('productDialog');
 const dialogTitle=document.getElementById('dialogTitle');
+const dialogImage=document.getElementById('dialogImage');
 const dialogCategory=document.getElementById('dialogCategory');
 const dialogPreview=document.getElementById('dialogPreview');
 const more=document.getElementById('catalogMore');
@@ -300,8 +301,10 @@ filters.addEventListener('click',e=>{
 grid.addEventListener('click',e=>{
  const btn=e.target.closest('[data-details]');if(!btn)return;
  const p=products.find(x=>x.number===Number(btn.dataset.details));if(!p)return;
- const title=p.slug.replace(/[-_]+/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase());
+ const title=p.slug.replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
  dialogTitle.textContent=title;dialogCategory.textContent='Category: '+category(p.slug);dialogPreview.href=p.url;
+ const cardImage=grid.querySelector('[data-details=\"'+p.number+'\"]')?.closest('.product-card')?.querySelector('.product-shot');
+ if(cardImage){dialogImage.src=cardImage.src;dialogImage.alt='Preview of '+title;}
  dialog.showModal();
 });
 document.getElementById('dialogClose').addEventListener('click',()=>dialog.close());
