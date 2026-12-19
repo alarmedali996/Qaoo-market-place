@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://templateswebsite.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="Website Templates: resource. 170 templates, all of them openable" width="100%"></a>
+  <a href="https://templateswebsite.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="QAOO MARKET PLACE: 170 templates, all of them openable" width="100%"></a>
 </p>
 
-# Website Templates
+# QAOO MARKET PLACE
 
-> 🎨 **170 templates, all of them openable** — a browsable library of free HTML5 and Bootstrap templates, each one live
+> 🎨 **QAOO MARKET PLACE** — a catalog of ready-made website templates. Preview links currently use the original upstream demo host.
 
-**Website Templates** is a collection of 170 free, editable HTML templates — portfolios, business sites, blogs, shops, agencies, restaurants, photography and more. Every one of them is checked in whole, and every one has a working preview: the whole repository is published through GitHub Pages, so a template can be opened and judged before it is downloaded.
+**QAOO MARKET PLACE** is a collection of 170 free, editable HTML templates — portfolios, business sites, blogs, shops, agencies, restaurants, photography and more. Every one of them is checked in whole, and every one has a working preview: the whole repository is published through GitHub Pages, so a template can be opened and judged before it is downloaded.
 
 There is nothing to install and nothing to build. Each directory is a complete static site: open its `index.html`, or click its live example in the table below.
 
@@ -16,7 +16,7 @@ There is nothing to install and nothing to build. Each directory is a complete s
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-every%20template%20live-222222?logo=githubpages&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**Browse them all:** [templateswebsite.dawidolko.pl](https://templateswebsite.dawidolko.pl/)
+**Project repository:** [QAOO MARKET PLACE](https://github.com/alarmedali996/Qaoo-market-place) · **Original live previews:** [templateswebsite.dawidolko.pl](https://templateswebsite.dawidolko.pl/)
 
 **[Live site](https://templateswebsite.dawidolko.pl/)** · [Screenshots](#️-screenshots)
 
@@ -35,8 +35,8 @@ There is nothing to install and nothing to build. Each directory is a complete s
 ## 🚀 Using a Template
 
 ```bash
-git clone https://github.com/dawidolko/Website-Templates.git
-cd Website-Templates/<template-name>
+git clone https://github.com/alarmedali996/Qaoo-market-place.git
+cd Qaoo-market-place/<template-name>
 open index.html          # or serve the directory
 ```
 
