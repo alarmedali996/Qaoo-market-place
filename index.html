@@ -133,7 +133,22 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 @media(max-width:600px){.brand b{font-size:1.35rem}.brand-crown{font-size:2rem}.nav-login{display:none!important}.bar{min-height:65px}.hero{padding-top:110px}.hero-copy h1{font-size:clamp(2.35rem,11vw,3.8rem)}.hero-devices{height:245px}.laptop-screen{height:170px}.laptop{width:90%}.phone{width:85px;height:175px}.mock-content{margin:20px 0 0 20px}.mock-content strong{font-size:30px}.catalog-grid{grid-template-columns:1fr 1fr;gap:.55rem}.product-card{padding:.4rem}.product-card h3{font-size:.82rem}.product-actions .btn{font-size:.6rem;padding:0 .45rem}.category-chip{font-size:.7rem;padding:.45rem .7rem}.trust-panel{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.catalog-grid{grid-template-columns:1fr}.nav-actions .btn{padding:0 .7rem}.hero-copy .cta .btn{padding:0 1rem}}
 
-\n.category-chip{font:inherit;cursor:pointer}.category-chip:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}.product-actions button{cursor:pointer;font-family:inherit}.product-dialog{width:min(560px,calc(100% - 2rem));border:1px solid var(--gold3);border-radius:22px;padding:2rem;background:linear-gradient(145deg,#17130b,#080808);color:var(--text);box-shadow:0 25px 90px #000}.product-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(5px)}.product-dialog h2{font-size:clamp(1.7rem,5vw,2.5rem);overflow-wrap:anywhere}.dialog-image{display:block;width:100%;max-height:230px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:12px;margin:.8rem 0 1rem;background:#151515}.product-dialog p{color:#c9c5bd}.dialog-close{position:absolute;right:1rem;top:.7rem;border:0;background:none;color:var(--gold2);font-size:2rem;cursor:pointer}.dialog-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}.dialog-actions .btn{cursor:pointer;font-family:inherit}\n</style>
+
+.category-chip{font:inherit;cursor:pointer}.category-chip:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}.product-actions button{cursor:pointer;font-family:inherit}.product-dialog{width:min(560px,calc(100% - 2rem));border:1px solid var(--gold3);border-radius:22px;padding:2rem;background:linear-gradient(145deg,#17130b,#080808);color:var(--text);box-shadow:0 25px 90px #000}.product-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(5px)}.product-dialog h2{font-size:clamp(1.7rem,5vw,2.5rem);overflow-wrap:anywhere}.dialog-image{display:block;width:100%;max-height:230px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:12px;margin:.8rem 0 1rem;background:#151515}.product-dialog p{color:#c9c5bd}.dialog-close{position:absolute;right:1rem;top:.7rem;border:0;background:none;color:var(--gold2);font-size:2rem;cursor:pointer}.dialog-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}.dialog-actions .btn{cursor:pointer;font-family:inherit}
+
+/* QAOO refinement: legibility, responsive hero and resilient catalog states */
+.hero-copy h1{white-space:normal;max-width:11ch;line-height:1.02}
+.hero-copy .lead{line-height:1.8}
+.hero-devices{min-width:0}
+.product-card{display:flex;flex-direction:column;min-height:100%}
+.product-card .product-actions{margin-top:auto;padding-top:.75rem}
+.product-card .product-shot{width:100%;height:auto;min-height:130px}
+.empty-state{grid-column:1/-1;padding:2.5rem 1rem;border:1px dashed var(--gold3);border-radius:16px;text-align:center;color:var(--gold2);background:rgba(233,185,110,.04)}
+.preview-fallback{object-fit:contain!important;padding:1.5rem;background:linear-gradient(135deg,#211a0d,#090909)!important}
+@media(max-width:850px){.hero-copy h1{max-width:12ch}.hero-devices{margin-top:1rem}}
+@media(max-width:600px){.hero{padding-top:105px}.hero-copy h1{max-width:10ch}.hero-sub{font-size:1.35rem}.ticker div{font-size:.72rem}.trust-panel{padding:.8rem}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+</style>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -142,25 +157,43 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 <div class="nav-actions"><a class="btn nav-cart" href="#market">Explore Websites ↘</a></div></div></header>
 
 <main id="top">
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
+  <div class="wrap hero-layout">
+    <div class="hero-copy">
+      <span class="eyebrow"><i aria-hidden="true"></i> THE QAOO TEMPLATE COLLECTION</span>
+      <h1 id="heroTitle">Find your next <span class="gold">great website.</span></h1>
+      <p class="hero-sub">A better starting point for your next idea.</p>
+      <p class="lead">Explore 70 website templates, open their live previews, and find a design that fits your project.</p>
+      <div class="cta"><a class="btn" href="#market">Explore all 70 templates ↓</a><a class="btn ghost" href="#market">Browse categories</a></div>
+    </div>
+    <div class="hero-devices" aria-hidden="true">
+      <div class="hero-world"></div>
+      <div class="laptop"><div class="laptop-screen"><div class="mock-nav">QAOO <span>DESIGN · BUILD · LAUNCH</span></div><div class="mock-content"><small>YOUR NEXT PROJECT</small><strong>Make it<br>remarkable.</strong><em>Ideas deserve great design.</em><a>EXPLORE TEMPLATES</a></div></div><div class="laptop-base"></div></div>
+      <div class="phone"><div class="phone-notch"></div><div class="phone-screen"><b>QAOO</b><strong>Ideas into<br>websites.</strong><small>Made for every screen</small><span>EXPLORE</span></div></div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div><span>70 WEBSITE TEMPLATES</span><span>LIVE PREVIEWS</span><span>FIND YOUR NEXT DESIGN</span><span>BUILT FOR IDEAS</span><span>70 WEBSITE TEMPLATES</span><span>LIVE PREVIEWS</span><span>FIND YOUR NEXT DESIGN</span><span>BUILT FOR IDEAS</span></div></div>
+</section>
 
 
 
 
 
 <section class="market-section" id="market" style="padding-top:112px;min-height:100vh"><div class="wrap">
-<div class="market-heading"><span class="k rv">QAOO MARKET PLACE</span><h2 class="rv"><span class="gold">70</span> Premium Websites</h2><p class="rv">Discover your next website. Preview the designs below.</p></div>
+<div class="market-heading"><span class="k rv">QAOO MARKET PLACE</span><h2 class="rv"><span class="gold">70</span> Website Templates</h2><p class="rv">Discover your next website. Preview the designs below.</p></div>
 <div class="catalog-tools rv"><label class="sr-only" for="catalogSearch">Search templates</label><input id="catalogSearch" type="search" placeholder="⌕  Search for websites..." autocomplete="off"><span id="catalogCount" aria-live="polite"></span></div>
 <div class="category-row rv" id="categoryFilters"><button class="category-chip selected" type="button" data-filter="All">▦ &nbsp; All</button><button class="category-chip" type="button" data-filter="Business">▣ &nbsp; Business</button><button class="category-chip" type="button" data-filter="Portfolio">▧ &nbsp; Portfolio</button><button class="category-chip" type="button" data-filter="Admin & Dashboard">▤ &nbsp; Admin</button><button class="category-chip" type="button" data-filter="Lifestyle & Hospitality">♨ &nbsp; Lifestyle</button><button class="category-chip" type="button" data-filter="Property & Design">⌂ &nbsp; Property</button><button class="category-chip" type="button" data-filter="Education & Health">✦ &nbsp; Education & Health</button><button class="category-chip" type="button" data-filter="Landing Pages">◈ &nbsp; Landing Pages</button></div>
 <div class="market-layout"><div><div class="pillars catalog-grid" id="catalogGrid" aria-live="polite"></div><div class="catalog-more"><button class="btn ghost" id="catalogMore" type="button">Load more websites ↓</button></div></div>
-<aside class="trust-panel"><div>ϟ <b>Instant Access</b><small>Explore in one click</small></div><div>⬟ <b>Carefully Curated</b><small>Discover great designs</small></div><div>◉ <b>Responsive Layouts</b><small>Desktop and mobile</small></div><div>✧ <b>Premium Experience</b><small>Only at QAOO</small></div><div class="trust-sign">Build. Buy. Launch. Grow.</div></aside></div>
-<p class="catalog-note">Explore the live website previews. Availability for purchase will be confirmed after reviewing each template’s redistribution rights.</p>
+<aside class="trust-panel"><div>ϟ <b>Live Previews</b><small>Open the original demo</small></div><div>⬟ <b>70 Templates</b><small>Explore the full collection</small></div><div>◉ <b>Easy Discovery</b><small>Search and filter designs</small></div><div>✧ <b>QAOO Collection</b><small>One place to explore</small></div><div class="trust-sign">Discover. Preview. Create.</div></aside></div>
+<p class="catalog-note">This catalog provides links to live previews only. Download and resale availability depend on each template’s license.</p>
 </div></section>
 
 
 
 </main>
 <dialog class="product-dialog" id="productDialog" aria-labelledby="dialogTitle"><button class="dialog-close" type="button" id="dialogClose" aria-label="Close">×</button><span class="k">QAOO MARKET PLACE</span><img id="dialogImage" class="dialog-image" alt="Website preview"><h2 id="dialogTitle"></h2><p id="dialogCategory"></p><p id="dialogDescription">Explore the original live preview before making a decision. Product availability and redistribution rights must be confirmed before purchase.</p><div class="dialog-actions"><a class="btn" id="dialogPreview" href="#" target="_blank" rel="noopener noreferrer">Open Live Preview ↗</a><button class="btn ghost" type="button" id="dialogDone">Close</button></div></dialog>
-<footer><div class="wrap"><span class="gold" style="font-family:var(--serif);font-weight:700">QAOO</span><span>Build. Buy. Launch. Grow.</span></div></footer>
+<footer><div class="wrap"><span class="gold" style="font-family:var(--serif);font-weight:700">QAOO</span><span>Discover. Preview. Create.</span></div></footer>
 
 
 <script>
@@ -251,11 +284,11 @@ if(!grid||!search||!more||!count)return;
 let filtered=products.slice(),shown=0;
 function category(slug){
  const s=slug.toLowerCase();
- if(/portfolio|resume|cv/.test(s))return 'Portfolio';
+ if(/portfolio|resume|cv|photography/.test(s))return 'Portfolio';
  if(/admin|dashboard|panel/.test(s))return 'Admin & Dashboard';
  if(/restaurant|food|coffee|hotel|wedding|beauty|spa/.test(s))return 'Lifestyle & Hospitality';
  if(/real-estate|interior|builder|construction/.test(s))return 'Property & Design';
- if(/school|education|school|course|mentor|hospital|doctor|health|fitness|gym/.test(s))return 'Education & Health';
+ if(/school|education|course|mentor|hospital|doctor|health|fitness|gym|medical/.test(s))return 'Education & Health';
  if(/coming-soon|landing|app/.test(s))return 'Landing Pages';
  if(/business|agency|corporate|company|consult/.test(s))return 'Business';
  return 'Website Template';
@@ -263,6 +296,7 @@ function category(slug){
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(reset){
  if(reset){shown=0;grid.innerHTML='';}
+ if(!filtered.length){grid.innerHTML='<div class="empty-state">No templates match your search. Try another keyword or category.</div>';count.textContent='0 templates found';more.hidden=true;return;}
  const batch=filtered.slice(shown,shown+12);
  batch.forEach(p=>{
   const card=document.createElement('article');
@@ -270,11 +304,22 @@ function render(reset){
   const title=p.slug.replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
   const localShots={"add-life-health-fitness-free-bootstrap-html5-template":"add-life-health-fitness-free-bootstrap-html5-template/images/banner/banner - copy.jpg","aerosky-real-estate-html-responsive-website-template":"aerosky-real-estate-html-responsive-website-template/assets/images/bg_header.jpg","amaze-photography-bootstrap-html5-template":"amaze-photography-bootstrap-html5-template/img/main2.jpg","aroma-beauty-and-spa-responsive-bootstrap-template":"aroma-beauty-and-spa-responsive-bootstrap-template/images/banner/banner.jpg","avenger-multi-purpose-responsive-html5-bootstrap-template":"avenger-multi-purpose-responsive-html5-bootstrap-template/images/banner.jpg","b-school-free-education-html5-website-template":"b-school-free-education-html5-website-template/images/banner-bg.jpg","beauty-salon-bootstrap-html5-template":"beauty-salon-bootstrap-html5-template/img/main2.jpg","businessline-corporate-portfolio-bootstrap-responsive-web-template":"businessline-corporate-portfolio-bootstrap-responsive-web-template/images/banner-bg.jpg","cloud-hosting-free-bootstrap-responsive-website-template":"cloud-hosting-free-bootstrap-responsive-website-template/images/banner/banner.jpg","coffee-shop-free-html5-template":"coffee-shop-free-html5-template/assets/img/header_bg.jpg","creative-free-responsive-html5-business-template":"creative-free-responsive-html5-business-template/img/main_device_image.png","delite-music-html5-bootstrap-responsive-web-template":"delite-music-html5-bootstrap-responsive-web-template/images/banner-bg.jpg","eat-restaurant-bootstrap-html5-template":"eat-restaurant-bootstrap-html5-template/img/slide1.jpg","fit-healthy-fitness-and-gym-html5-bootstrap-theme":"fit-healthy-fitness-and-gym-html5-bootstrap-theme/images/banner.jpg","fitness-zone-html5-bootstrap-responsive-web-template":"fitness-zone-html5-bootstrap-responsive-web-template/images/banner-bg.jpg","free-bootstrap-template-restaurant-website-treehut":"free-bootstrap-template-restaurant-website-treehut/images/banner-bg.jpg","free-bootstrap-template-rockline-business":"free-bootstrap-template-rockline-business/images/banner-bg.jpg","free-portfolio-html5-responsive-website-sam":"free-portfolio-html5-responsive-website-sam/images/banner-bg.jpg","getdoctor-free-bootstrap-responsive-website-template":"getdoctor-free-bootstrap-responsive-website-template/images/banner-bg.jpg","iam-html5-responsive-portfolio-resume-template":"iam-html5-responsive-portfolio-resume-template/images/banner - copy (2).jpg","icon-real-estate-developers-free-responsive-html-template":"icon-real-estate-developers-free-responsive-html-template/assets/images/bg_header.jpg","ideal-interior-design-free-bootstrap-website-template":"ideal-interior-design-free-bootstrap-website-template/images/banner-bg1.jpg","insight-free-bootstrap-html5-admin-template":"insight-free-bootstrap-html5-admin-template/screencapture-file-c-sam-webthemez-all-new-web-new-templatess-insight-free-bootstrap-html5-admin-template-index-html.png","john-bootstrap-one-page-html5-free-resume-template":"john-bootstrap-one-page-html5-free-resume-template/img/main2.jpg","lovely-wedding-bootstrap-free-website-template":"lovely-wedding-bootstrap-free-website-template/img/main2.jpg","me-resume-personal-portfolio-responsive-template":"me-resume-personal-portfolio-responsive-template/images/banner-bg.jpg","midway-free-html5-website-template-for-multi-purpose":"midway-free-html5-website-template-for-multi-purpose/img/hero.jpg","moon-free-bootstrap-coming-soon-template":"moon-free-bootstrap-coming-soon-template/images/banner-bg.jpg","real-estate-builders-free-responsive-website-templates-adesign":"real-estate-builders-free-responsive-website-templates-adesign/assets/images/bg_header.jpg","retro-free-consulting-responsive-html5-website-template":"retro-free-consulting-responsive-html5-website-template/assets/images/bg_header - copy.jpg","rider-free-multi-purpose-bootstrap-template":"rider-free-multi-purpose-bootstrap-template/assets/images/bg_header.jpg","styleinn-bootstrap-interior-design-website-template":"styleinn-bootstrap-interior-design-website-template/assets/images/bg_header.jpg","above-educational-bootstrap-responsive-template":"above-educational-bootstrap-responsive-template/img/works/1.jpg","agile-agency-free-bootstrap-web-template":"agile-agency-free-bootstrap-web-template/images/work/1.jpg","basic-free-html5-template-for-multi-purpose":"basic-free-html5-template-for-multi-purpose/img/works/1.jpg","bestro-restaurant-bootstrap-html5-template":"bestro-restaurant-bootstrap-html5-template/img/works/1.jpg","creative-bee-corporate-free-html5-web-template":"creative-bee-corporate-free-html5-web-template/img/works/1.jpg","delight-multi-purpose-free-html5-website-template":"delight-multi-purpose-free-html5-website-template/img/works/1.jpg","enlive-corporate-free-html5-bootstrap-web-template":"enlive-corporate-free-html5-bootstrap-web-template/images/banner/1.jpg","everest-corporate-business-bootstrap-template":"everest-corporate-business-bootstrap-template/img/works/1.jpg","free-bootstrap-template-real-estate-my-home":"free-bootstrap-template-real-estate-my-home/images/work/1.jpg","free-bootstrap-template-for-multi-purpose-ladder":"free-bootstrap-template-for-multi-purpose-ladder/img/works/1.jpg","golden-hotel-free-html5-bootstrap-web-template":"golden-hotel-free-html5-bootstrap-web-template/images/banner/1.jpg","grand-free-bootstrap-responsive-website-template":"grand-free-bootstrap-responsive-website-template/img/slide-1.jpg","light-coming-soon-html-responsive-template":"light-coming-soon-html-responsive-template/assets/img/backgrounds/1.jpg","mobile-app-landing-page-html5-template":"mobile-app-landing-page-html5-template/images/iphone/1.png","moto-business-html5-responsive-web-template":"moto-business-html5-responsive-web-template/img/works/1.jpg","park-city-bootstrap-html-real-estate-responsive-template":"park-city-bootstrap-html-real-estate-responsive-template/img/works/1.jpg","relax-interior-free-bootstrap-responsive-website-template":"relax-interior-free-bootstrap-responsive-website-template/img/1.jpg","rocket-business-bootstrap-free-responsive-web-theme":"rocket-business-bootstrap-free-responsive-web-theme/img/slide-1.jpg","simply-bootstrap-coming-soon-template":"simply-bootstrap-coming-soon-template/assets/img/backgrounds/1.jpg","swifty-business-html5-website-template":"swifty-business-html5-website-template/img/works/1.jpg","target-multipurpose-free-bootstrap-responsive-template":"target-multipurpose-free-bootstrap-responsive-template/img/works/1.jpg","tech-city-free-coming-soon-bootstrap-responsive-template":"tech-city-free-coming-soon-bootstrap-responsive-template/assets/img/backgrounds/1.jpg"};
   const shot=localShots[p.slug] ? ('https://raw.githubusercontent.com/alarmedali996/Qaoo-market-place/master/'+localShots[p.slug].split('/').map(encodeURIComponent).join('/')) : ('https://image.thum.io/get/width/640/crop/400/'+p.url);
-  card.innerHTML='<img class="product-shot" loading="lazy" decoding="async" src="'+shot+'" alt="Website visual preview of '+esc(title)+'" data-preview="'+p.url+'" onerror="if(!this.dataset.fallback){this.dataset.fallback=\'1\';this.src=\'https://image.thum.io/get/width/640/crop/400/\'+this.dataset.preview}else{this.style.display=\'none\'}">'+
+  card.innerHTML='<img class="product-shot" loading="lazy" decoding="async" src="'+shot+'" alt="Website visual preview of '+esc(title)+'" data-preview="'+p.url+'"">'+
    '<span class="tag">✦ '+esc(category(p.slug))+'</span>'+
    '<h3>'+esc(title)+'</h3>'+
    '<p>Responsive website preview</p>'+
    '<div class="product-actions"><a class="btn" href="'+p.url+'" target="_blank" rel="noopener noreferrer">Live Preview ▷</a><button class="btn ghost" type="button" data-details="'+p.number+'">Details ↗</button></div>';
+  const previewImage=card.querySelector('.product-shot');
+  previewImage.addEventListener('error',function(){
+   if(!this.dataset.fallback){
+    this.dataset.fallback='1';
+    this.src='https://image.thum.io/get/width/640/crop/400/noanimate/'+this.dataset.preview;
+   }else{
+    this.dataset.fallback='2';
+    this.classList.add('preview-fallback');
+    this.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><rect width="640" height="400" fill="#100e0a"/><path d="M0 320L640 80M0 400L640 160" stroke="#6d5122" stroke-width="2" opacity=".45"/><text x="320" y="185" text-anchor="middle" fill="#f5d69b" font-family="Georgia,serif" font-size="42">QAOO</text><text x="320" y="230" text-anchor="middle" fill="#c8b58f" font-family="Arial,sans-serif" font-size="17">PREVIEW UNAVAILABLE</text></svg>');
+   }
+  });
   grid.appendChild(card);
  });
  shown+=batch.length;
