@@ -206,7 +206,7 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 <div class="category-row rv" id="categoryFilters"><button class="category-chip selected" type="button" data-filter="All">▦ &nbsp; All</button><button class="category-chip" type="button" data-filter="Business">▣ &nbsp; Business</button><button class="category-chip" type="button" data-filter="Portfolio">▧ &nbsp; Portfolio</button><button class="category-chip" type="button" data-filter="Admin & Dashboard">▤ &nbsp; Admin</button><button class="category-chip" type="button" data-filter="Lifestyle & Hospitality">♨ &nbsp; Lifestyle</button><button class="category-chip" type="button" data-filter="Property & Design">⌂ &nbsp; Property</button><button class="category-chip" type="button" data-filter="Education & Health">✦ &nbsp; Education & Health</button><button class="category-chip" type="button" data-filter="Landing Pages">◈ &nbsp; Landing Pages</button></div>
 <div class="market-layout"><div><div class="pillars catalog-grid" id="catalogGrid" aria-live="polite"></div><div class="catalog-more"><button class="btn ghost" id="catalogMore" type="button">Load more websites ↓</button></div></div>
 <aside class="trust-panel"><div>ϟ <b>Live Previews</b><small>Open the original demo</small></div><div>⬟ <b>70 Templates</b><small>Explore the full collection</small></div><div>◉ <b>Easy Discovery</b><small>Search and filter designs</small></div><div>✧ <b>QAOO Collection</b><small>One place to explore</small></div><div class="trust-sign">Discover. Preview. Create.</div></aside></div>
-<p class="catalog-note">This catalog provides links to live previews only. Download and resale availability depend on each template’s license. Cover photos are curated illustrative images, not screenshots of the original templates. Prices and 25% launch offers are proposed examples; confirm real prices before accepting orders. Download buttons are hidden until payment is securely confirmed and redistribution rights for the selected template are verified.</p>
+<p class="catalog-note">This catalog provides links to live previews only. Download and resale availability depend on each template’s license. Each template has its own distinct illustrative cover image, not a screenshot of the original template. Prices and 25% launch offers are proposed examples; confirm real prices before accepting orders. Download buttons are hidden until payment is securely confirmed and redistribution rights for the selected template are verified.</p>
 </div></section>
 
 
@@ -328,7 +328,8 @@ function imageFor(p){
  else if(/cloud|hosting|admin|dashboard|mobile-app|app|coming-soon|tech/.test(s))topic="technology";
  else if(/business|agency|corporate|company|consult/.test(s))topic="business";
  // A stable, per-template seed prevents cards from cycling through the same two photos.
- return "https://picsum.photos/seed/qaoo-"+topic+"-"+p.number+"/1200/750";
+ const uniqueSeed=(p.slug+"-"+p.number).toLowerCase().replace(/[^a-z0-9-]/g,"-");
+  return "https://picsum.photos/seed/qaoo-v2-"+topic+"-"+uniqueSeed+"/1200/750";
 }
 function render(reset){
  if(reset){shown=0;grid.innerHTML='';}
