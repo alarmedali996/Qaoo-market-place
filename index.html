@@ -162,6 +162,12 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 .dialog-price span{margin-left:auto;color:#171006;background:var(--gold2);padding:.2rem .55rem;border-radius:999px;font-size:.72rem;font-weight:900}
 @media(max-width:600px){.sale-price{font-size:1.08rem}.price-row{gap:.35rem;padding:.5rem}.discount-badge{font-size:.58rem}}
 
+
+/* QAOO image polish and honest ZIP availability */
+.product-card .product-shot{aspect-ratio:16/10;object-fit:cover;object-position:center 42%;background:#17130e;filter:saturate(1.06) contrast(1.03)}
+.product-card:hover .product-shot{transform:scale(1.018);filter:saturate(1.12) contrast(1.05)}
+.zip-soon{width:100%;margin-top:.55rem;opacity:.62;cursor:not-allowed!important;border:1px dashed rgba(233,185,110,.45)!important;color:#e8c98e!important;background:rgba(233,185,110,.05)!important}
+
 </style>
 </head>
 <body>
@@ -200,7 +206,7 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 <div class="category-row rv" id="categoryFilters"><button class="category-chip selected" type="button" data-filter="All">▦ &nbsp; All</button><button class="category-chip" type="button" data-filter="Business">▣ &nbsp; Business</button><button class="category-chip" type="button" data-filter="Portfolio">▧ &nbsp; Portfolio</button><button class="category-chip" type="button" data-filter="Admin & Dashboard">▤ &nbsp; Admin</button><button class="category-chip" type="button" data-filter="Lifestyle & Hospitality">♨ &nbsp; Lifestyle</button><button class="category-chip" type="button" data-filter="Property & Design">⌂ &nbsp; Property</button><button class="category-chip" type="button" data-filter="Education & Health">✦ &nbsp; Education & Health</button><button class="category-chip" type="button" data-filter="Landing Pages">◈ &nbsp; Landing Pages</button></div>
 <div class="market-layout"><div><div class="pillars catalog-grid" id="catalogGrid" aria-live="polite"></div><div class="catalog-more"><button class="btn ghost" id="catalogMore" type="button">Load more websites ↓</button></div></div>
 <aside class="trust-panel"><div>ϟ <b>Live Previews</b><small>Open the original demo</small></div><div>⬟ <b>70 Templates</b><small>Explore the full collection</small></div><div>◉ <b>Easy Discovery</b><small>Search and filter designs</small></div><div>✧ <b>QAOO Collection</b><small>One place to explore</small></div><div class="trust-sign">Discover. Preview. Create.</div></aside></div>
-<p class="catalog-note">This catalog provides links to live previews only. Download and resale availability depend on each template’s license. Cover photos are illustrative and are not screenshots of the original templates. Prices and 25% launch offers are proposed examples; confirm the real prices before accepting orders.</p>
+<p class="catalog-note">This catalog provides links to live previews only. Download and resale availability depend on each template’s license. Cover photos are curated illustrative images, not screenshots of the original templates. Prices and 25% launch offers are proposed examples; confirm real prices before accepting orders. ZIP downloads will be enabled only after each template's redistribution licence is verified.</p>
 </div></section>
 
 
@@ -312,16 +318,25 @@ function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 function priceFor(number){const rank=((number-1)*29)%70;const sale=19+Math.round(rank*180/69);return {sale,regular:(sale/0.75).toFixed(2)};}
 function imageFor(p){
  const s=p.slug.toLowerCase();
- let pool;
- if(/restaurant|food|coffee|eat|bestro|treehut/.test(s))pool=["https://images.unsplash.com/photo-1614597135007-b25cf837af2b?auto=format&fit=crop&w=1000&q=85"];
- else if(/beauty|spa|salon/.test(s))pool=["https://images.unsplash.com/photo-1675149476008-83dbfa2ee917?auto=format&fit=crop&w=1000&q=85"];
- else if(/fitness|gym|fit-healthy|add-life-health/.test(s))pool=["https://images.unsplash.com/photo-1704223523518-e3ce27879f99?auto=format&fit=crop&w=1000&q=85"];
- else if(/wedding/.test(s))pool=["https://images.unsplash.com/photo-1670529776180-60e4132ab90c?auto=format&fit=crop&w=1000&q=85"];
- else if(/real-estate|interior|builder|construction|hotel|grand|park-city|relax/.test(s))pool=["https://images.unsplash.com/photo-1772665762852-d4fe81112ceb?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1778731660315-698ade8a0bd0?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=1000&q=85"];
- else if(/portfolio|resume|cv|photography/.test(s))pool=["https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1632335479115-1e3db2cdd262?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1722159475028-d38e511f7853?auto=format&fit=crop&w=1000&q=85"];
- else if(/school|education|course|mentor|doctor|health|medical|hospital/.test(s))pool=["https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1722159475028-d38e511f7853?auto=format&fit=crop&w=1000&q=85"];
- else if(/cloud|hosting|admin|dashboard|mobile-app|app|coming-soon|tech/.test(s))pool=["https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1722159475028-d38e511f7853?auto=format&fit=crop&w=1000&q=85"];
- else pool=["https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1722159475028-d38e511f7853?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1772665762852-d4fe81112ceb?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1778731660315-698ade8a0bd0?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=1000&q=85"];
+ const pools={
+  food:["https://images.unsplash.com/photo-1560053608-13721e0d69e8?auto=format&fit=crop&w=1200&q=88","https://images.unsplash.com/photo-1614597135007-b25cf837af2b?auto=format&fit=crop&w=1200&q=88"],
+  salon:["https://images.unsplash.com/photo-1792523227995-9ac04cf1d94d?auto=format&fit=crop&w=1200&q=88","https://images.unsplash.com/photo-1675149476008-83dbfa2ee917?auto=format&fit=crop&w=1200&q=88"],
+  fitness:["https://images.unsplash.com/photo-1723117418183-2422c62a5a75?auto=format&fit=crop&w=1200&q=88","https://images.unsplash.com/photo-1704223523518-e3ce27879f99?auto=format&fit=crop&w=1200&q=88"],
+  property:["https://images.unsplash.com/photo-1778731660315-698ade8a0bd0?auto=format&fit=crop&w=1200&q=88","https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=1200&q=88"],
+  school:["https://images.unsplash.com/photo-1557989048-03456d01a26e?auto=format&fit=crop&w=1200&q=88"],
+  medical:["https://images.unsplash.com/photo-1758691463333-c79215e8bc3b?auto=format&fit=crop&w=1200&q=88"],
+  tech:["https://images.unsplash.com/photo-1573164713712-03790a178651?auto=format&fit=crop&w=1200&q=88","https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?auto=format&fit=crop&w=1200&q=88"],
+  creative:["https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=1200&q=88","https://images.unsplash.com/photo-1632335479115-1e3db2cdd262?auto=format&fit=crop&w=1200&q=88"]
+ };
+ let key="creative";
+ if(/restaurant|food|coffee|eat|bestro|treehut/.test(s))key="food";
+ else if(/beauty|spa|salon|wedding/.test(s))key="salon";
+ else if(/fitness|gym|fit-healthy|add-life-health/.test(s))key="fitness";
+ else if(/real-estate|interior|builder|construction|hotel|grand|park-city|relax/.test(s))key="property";
+ else if(/school|education|course|mentor/.test(s))key="school";
+ else if(/doctor|health|medical|hospital/.test(s))key="medical";
+ else if(/cloud|hosting|admin|dashboard|mobile-app|app|coming-soon|tech|business|agency|corporate/.test(s))key="tech";
+ const pool=pools[key];
  return pool[(p.number-1)%pool.length];
 }
 function render(reset){
@@ -334,12 +349,12 @@ function render(reset){
   const title=p.slug.replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
   const pricing=priceFor(p.number);
   const shot=imageFor(p);
-  card.innerHTML='<img class="product-shot" loading="lazy" decoding="async" src="'+shot+'" alt="Illustrative cover image for '+esc(title)+'">'+
+  card.innerHTML='<img class="product-shot" loading="lazy" decoding="async" src="'+shot+'" alt="Curated cover image for '+esc(title)+'">'+
    '<span class="tag">✦ '+esc(category(p.slug))+'</span>'+
    '<h3>'+esc(title)+'</h3>'+
-   '<p>Illustrative cover · Open live preview</p>'+
+   '<p>Curated cover image · Open live preview</p>'+
    '<div class="price-row"><strong class="sale-price">$'+pricing.sale+'</strong><span class="regular-price">$'+pricing.regular+'</span><span class="discount-badge">25% OFF</span></div>'+
-   '<div class="product-actions"><a class="btn" href="'+p.url+'" target="_blank" rel="noopener noreferrer">Live Preview ▷</a><button class="btn ghost" type="button" data-details="'+p.number+'">Details ↗</button></div>';
+   '<div class="product-actions"><a class="btn" href="'+p.url+'" target="_blank" rel="noopener noreferrer">Live Preview ▷</a><button class="btn ghost" type="button" data-details="'+p.number+'">Details ↗</button></div><button class="btn zip-soon" type="button" disabled title="ZIP files will be enabled after distribution rights are verified">ZIP Download · Coming Soon</button>';
   grid.appendChild(card);
  });
  shown+=batch.length;
