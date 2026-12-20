@@ -317,19 +317,10 @@ function category(slug){
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function priceFor(number){const rank=((number-1)*29)%70;const sale=19+Math.round(rank*180/69);return {sale,regular:(sale/0.75).toFixed(2)};}
 function imageFor(p){
- const s=p.slug.toLowerCase();
- let topic="creative";
- if(/restaurant|food|coffee|eat|bestro|treehut/.test(s))topic="food";
- else if(/beauty|spa|salon|wedding/.test(s))topic="beauty";
- else if(/fitness|gym|fit-healthy/.test(s))topic="fitness";
- else if(/real-estate|interior|builder|construction|hotel|grand|park-city|relax/.test(s))topic="architecture";
- else if(/school|education|course|mentor/.test(s))topic="education";
- else if(/doctor|health|medical|hospital/.test(s))topic="health";
- else if(/cloud|hosting|admin|dashboard|mobile-app|app|coming-soon|tech/.test(s))topic="technology";
- else if(/business|agency|corporate|company|consult/.test(s))topic="business";
- // A stable, per-template seed prevents cards from cycling through the same two photos.
- const uniqueSeed=(p.slug+"-"+p.number).toLowerCase().replace(/[^a-z0-9-]/g,"-");
-  return "https://picsum.photos/seed/qaoo-v2-"+topic+"-"+uniqueSeed+"/1200/750";
+ // Use a distinct fixed photo ID for every template, not a random seed.
+ // Picsum's /id/ endpoint selects a specific image; unique IDs avoid seed collisions.
+ const photoId=100+Number(p.number);
+ return "https://picsum.photos/id/"+photoId+"/1200/750";
 }
 function render(reset){
  if(reset){shown=0;grid.innerHTML='';}
