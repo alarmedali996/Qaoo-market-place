@@ -324,7 +324,8 @@ function render(reset){
   card.innerHTML='<img class="product-shot" loading="lazy" decoding="async" src="'+shot+'" alt="Website visual preview of '+esc(title)+'" data-preview="'+p.url+'">'+
    '<span class="tag">✦ '+esc(category(p.slug))+'</span>'+
    '<h3>'+esc(title)+'</h3>'+
-   '<p>Responsive website preview</p>'+\n   '<div class="price-row"><strong class="sale-price">
+   '<p>Responsive website preview</p>'+
+   '<div class="price-row"><strong class="sale-price">
    '<div class="product-actions"><a class="btn" href="'+p.url+'" target="_blank" rel="noopener noreferrer">Live Preview ▷</a><button class="btn ghost" type="button" data-details="'+p.number+'">Details ↗</button></div>';
   const previewImage=card.querySelector('.product-shot');
   previewImage.addEventListener('error',function(){
