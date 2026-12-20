@@ -200,7 +200,7 @@ nav{gap:1.35rem}nav a{color:#eee;font-weight:600}nav a.active{color:var(--gold2)
 <div class="category-row rv" id="categoryFilters"><button class="category-chip selected" type="button" data-filter="All">▦ &nbsp; All</button><button class="category-chip" type="button" data-filter="Business">▣ &nbsp; Business</button><button class="category-chip" type="button" data-filter="Portfolio">▧ &nbsp; Portfolio</button><button class="category-chip" type="button" data-filter="Admin & Dashboard">▤ &nbsp; Admin</button><button class="category-chip" type="button" data-filter="Lifestyle & Hospitality">♨ &nbsp; Lifestyle</button><button class="category-chip" type="button" data-filter="Property & Design">⌂ &nbsp; Property</button><button class="category-chip" type="button" data-filter="Education & Health">✦ &nbsp; Education & Health</button><button class="category-chip" type="button" data-filter="Landing Pages">◈ &nbsp; Landing Pages</button></div>
 <div class="market-layout"><div><div class="pillars catalog-grid" id="catalogGrid" aria-live="polite"></div><div class="catalog-more"><button class="btn ghost" id="catalogMore" type="button">Load more websites ↓</button></div></div>
 <aside class="trust-panel"><div>ϟ <b>Live Previews</b><small>Open the original demo</small></div><div>⬟ <b>70 Templates</b><small>Explore the full collection</small></div><div>◉ <b>Easy Discovery</b><small>Search and filter designs</small></div><div>✧ <b>QAOO Collection</b><small>One place to explore</small></div><div class="trust-sign">Discover. Preview. Create.</div></aside></div>
-<p class="catalog-note">This catalog provides links to live previews only. Download and resale availability depend on each template’s license. Cover photos are illustrative and are not screenshots of the original templates.</p>
+<p class="catalog-note">This catalog provides links to live previews only. Download and resale availability depend on each template’s license. Cover photos are illustrative and are not screenshots of the original templates. Prices and 25% launch offers are proposed examples; confirm the real prices before accepting orders.</p>
 </div></section>
 
 
@@ -337,7 +337,7 @@ function render(reset){
   card.innerHTML='<img class="product-shot" loading="lazy" decoding="async" src="'+shot+'" alt="Illustrative cover image for '+esc(title)+'">'+
    '<span class="tag">✦ '+esc(category(p.slug))+'</span>'+
    '<h3>'+esc(title)+'</h3>'+
-   '<p>Responsive website preview</p>'+
+   '<p>Illustrative cover · Open live preview</p>'+
    '<div class="price-row"><strong class="sale-price">$'+pricing.sale+'</strong><span class="regular-price">$'+pricing.regular+'</span><span class="discount-badge">25% OFF</span></div>'+
    '<div class="product-actions"><a class="btn" href="'+p.url+'" target="_blank" rel="noopener noreferrer">Live Preview ▷</a><button class="btn ghost" type="button" data-details="'+p.number+'">Details ↗</button></div>';
   grid.appendChild(card);
